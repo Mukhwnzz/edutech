@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTech Pro - Interactive Learning Platform</title>
+    <link rel="stylesheet" href="style/main.css">
+    <link rel="stylesheet" href="style/responsive.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>EduTech Pro</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#flashcards">Flashcards</a></li>
+                <li><a href="#progress">Progress</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Welcome to Interactive Learning</h1>
+                <p>Master new skills with our engaging educational platform</p>
+                <button class="cta-button" onclick="startLearning()">Start Learning</button>
+            </div>
+        </section>
+
+        <section id="courses" class="courses-section">
+            <h2>Available Courses</h2>
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Courses will be loaded dynamically -->
+            </div>
+        </section>
+
+        <section id="quiz" class="quiz-section">
+            <h2>Interactive Quiz</h2>
+            <div class="quiz-container">
+                <div id="quizStart" class="quiz-start">
+                    <h3>Test Your Knowledge</h3>
+                    <button onclick="startQuiz()" class="quiz-button">Start Quiz</button>
+                </div>
+                <div id="quizArea" class="quiz-area" style="display: none;">
+                    <div class="quiz-header">
+                        <span id="questionNumber">Question 1</span>
+                        <span id="score">Score: 0</span>
+                    </div>
+                    <div id="questionContainer" class="question-container">
+                        <!-- Questions will be loaded here -->
+                    </div>
+                    <div class="quiz-controls">
+                        <button onclick="previousQuestion()" id="prevBtn" class="quiz-nav-btn">Previous</button>
+                        <button onclick="nextQuestion()" id="nextBtn" class="quiz-nav-btn">Next</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="flashcards" class="flashcards-section">
+            <h2>Learning Flashcards</h2>
+            <div class="flashcards-container">
+                <div class="flashcard-controls">
+                    <button onclick="previousCard()" class="flashcard-btn">Previous</button>
+                    <button onclick="flipCard()" class="flashcard-btn">Flip Card</button>
+                    <button onclick="nextCard()" class="flashcard-btn">Next</button>
+                </div>
+                <div class="flashcard" onclick="flipCard()">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <h3 id="flashcardQuestion">Click to start learning</h3>
+                        </div>
+                        <div class="flashcard-back">
+                            <p id="flashcardAnswer">Flip the card to see the answer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-progress">
+                    <span id="cardCounter">Card 0/0</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="progress" class="progress-section">
+            <h2>Your Learning Progress</h2>
+            <div class="progress-container">
+                <div class="progress-chart">
+                    <canvas id="progressChart" width="400" height="200"></canvas>
+                </div>
+                <div class="progress-stats">
+                    <div class="stat-item">
+                        <h3 id="coursesCompleted">0</h3>
+                        <p>Courses Completed</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 id="quizzesTaken">0</h3>
+                        <p>Quizzes Taken</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 id="flashcardsStudied">0</h3>
+                        <p>Flashcards Studied</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 EduTech Pro. Final PLP Project.</p>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/quiz.js"></script>
+    <script src="scripts/flashcards.js"></script>
+    <script src="scripts/courses.js"></script>
+</body>
+</html>
